@@ -1,0 +1,82 @@
+{
+  "symptoms": {
+    "fever": {
+      "synonyms": ["high temperature", "pyrexia", "high fever"],
+      "severity": ["mild", "moderate", "high"]
+    },
+    "cough": {
+      "synonyms": ["dry cough", "productive cough"]
+    },
+    "headache": {
+      "synonyms": ["migraine", "head pain"]
+    },
+    "fatigue": {
+      "synonyms": ["tiredness", "weakness"]
+    },
+    "sore_throat": {
+      "synonyms": ["throat pain", "throat irritation"]
+    },
+    "sneezing": {
+      "synonyms": ["runny nose", "nasal discharge"]
+    },
+    "body_pain": {
+      "synonyms": ["muscle pain", "joint pain"]
+    },
+    "rash": {
+      "synonyms": ["skin rash", "red patches"]
+    },
+    "nausea": {
+      "synonyms": ["vomiting", "queasiness"]
+    },
+    "diarrhea": {
+      "synonyms": ["loose motion", "watery stool"]
+    },
+    "loss_of_taste": {
+      "synonyms": ["loss of smell", "ageusia", "anosmia"]
+    }
+  },
+
+  "diseases": {
+    "Flu": {
+      "required": ["fever", "cough"],
+      "optional": ["headache", "fatigue", "body_pain", "sore_throat"],
+      "excluded": ["rash"],
+      "confidence_weight": 0.7
+    },
+
+    "Common Cold": {
+      "required": ["cough"],
+      "optional": ["sneezing", "sore_throat", "fatigue"],
+      "excluded": ["high_fever"],
+      "confidence_weight": 0.5
+    },
+
+    "COVID-19": {
+      "required": ["fever", "cough"],
+      "optional": ["loss_of_taste", "fatigue", "body_pain", "headache"],
+      "excluded": [],
+      "confidence_weight": 0.85
+    },
+
+    "Food Poisoning": {
+      "required": ["nausea", "diarrhea"],
+      "optional": ["fever", "fatigue"],
+      "excluded": ["cough", "sore_throat"],
+      "confidence_weight": 0.8
+    },
+
+    "Migraine": {
+      "required": ["headache"],
+      "optional": ["nausea", "fatigue"],
+      "excluded": ["fever", "cough"],
+      "confidence_weight": 0.6
+    },
+
+    "Dengue": {
+      "required": ["fever", "body_pain"],
+      "optional": ["headache", "rash", "fatigue"],
+      "excluded": ["cough", "sneezing"],
+      "confidence_weight": 0.9
+    }
+  }
+}
